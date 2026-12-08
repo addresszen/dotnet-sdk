@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <RootNamespace>AddressZen</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible Condition="'$(TargetFramework)' == 'net8.0'">true</IsAotCompatible>
+
+    <PackageId>AddressZen</PackageId>
+    <Version>0.1.0</Version> <!-- x-release-please-version -->
+    <Authors>AddressZen</Authors>
+    <Company>AddressZen</Company>
+    <Description>.NET client for the AddressZen API: US address verification, address autocomplete, email and phone validation and key management</Description>
+    <PackageTags>addresszen;address;address-verification;address-autocomplete;usa;sdk;api</PackageTags>
+    <PackageProjectUrl>https://docs.addresszen.com/docs/sdks/dotnet</PackageProjectUrl>
+    <!-- The public mirror the package is published from -->
+    <RepositoryUrl>https://github.com/addresszen/dotnet-sdk</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="[8.0.5,)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="" />
+    <InternalsVisibleTo Include="AddressZen.Tests" Key="002400000480000014010000060200000024000052534131000800000100010093354f990729a9475054a01214c548d7f573711221c06dfb2409231a0b32bb5616969069f6a6b33ef1d94e1c53c472a151ace390161c01365e3c0c2156784d2e7c0c494082e440950a8a3826ef0bd08fb18c62435b850aabe703e6653bd70492ce62b184710016629dee9a8d28a099b1b280eca746f4cfbd2c511937b94d1cbf1626be2282fbdf9c95aa979bf416e251dfd94666f4129e8104e4dcb51732bf528ad3e25f9e97f6467871839b62104e09ff575e4c9fc60b4f8a7f468791ceaf3a7bac253bf9a8999930a9c4c05d4aec7e738ca22238324649f42a19a9b7edd2570d5bcea197a627f1c4a3a6fd05a45081532fdbfc57ded34c422b8e56b0e32c8d" />
+  </ItemGroup>
+</Project>

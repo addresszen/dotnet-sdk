@@ -1,0 +1,64 @@
+name: Publish
+
+# Each vX.Y.Z tag on this repository is a release. This workflow packs the tag
+# and pushes it to nuget.org via trusted publishing (no API key): the
+# `AddressZen` package trusts this file and the `nuget` environment, so the
+# file keeps its name. A failed push is retried by running this workflow on the
+# tag (`--ref vX.Y.Z`, which the environment requires) with the tag as input; a
+# version already on nuget.org is skipped.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v0.1.0)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - id: release
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "::error::Not a release tag: $TAG"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ steps.release.outputs.tag }}
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      # Refuse a tag whose project version disagrees, so a retry never pushes the wrong version
+      - env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          grep -q "<Version>$VERSION</Version>" src/AddressZen/AddressZen.csproj \
+            || { echo "::error::src/AddressZen/AddressZen.csproj is not at $VERSION"; exit 1; }
+      # CI=true makes the restore honour the committed lock file
+      - run: dotnet pack src/AddressZen -c Release -o artifacts
+      - id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+          FILE: artifacts/AddressZen.${{ steps.release.outputs.version }}.nupkg
+        run: dotnet nuget push "$FILE" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
