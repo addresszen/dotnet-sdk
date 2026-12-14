@@ -10,7 +10,7 @@ namespace AddressZen;
 public sealed partial class AddressZenClient : IAddressZenClient
 {
     /// <summary>Availability.</summary>
-    /// <remarks>Returns public information on an API Key: whether it can be used right now (<c>available</c>), the search contexts the key is licensed for (<c>contexts</c>) and the context that best matches the caller's IP address (<c>context</c>).</remarks>
+    /// <remarks>Returns whether an API key can be used now, the search contexts it is licensed for and the context that best matches the caller's IP address. The response reports these as <c>available</c>, <c>contexts</c> and <c>context</c>.</remarks>
     /// <param name="key">API Key</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <seealso href="https://docs.addresszen.com/docs/sdks/dotnet/endpoints/key-availability">Endpoint reference</seealso>
@@ -116,7 +116,7 @@ public sealed partial class AddressZenClient : IAddressZenClient
     }
 
     /// <summary>Find Place.</summary>
-    /// <remarks>Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas, capitals and other administrative seats.</remarks>
+    /// <remarks>Returns place suggestions for a query, ranked by relevance. Places cover countries, administrative areas at every level (such as states, counties and districts), capitals and towns that are the seat of an administrative area. Other towns and villages are not covered, nor are districts within a town or city: a county seat matches, a district inside it does not. Historical places are excluded.</remarks>
     /// <param name="query">Query parameters.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <seealso href="https://docs.addresszen.com/docs/sdks/dotnet/endpoints/find-place">Endpoint reference</seealso>
@@ -198,7 +198,7 @@ public sealed partial class AddressZenClient : IAddressZenClient
     }
 
     /// <summary>Update.</summary>
-    /// <remarks>Updates a licensee's address, postcode, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation. Needs the Management Key.</remarks>
+    /// <remarks>Updates a licensee's address, ZIP or postal code, allowed URLs and daily limit. Returns the updated licensee. The name is fixed at creation. Needs the Management Key.</remarks>
     /// <param name="key">API Key</param>
     /// <param name="licensee">Licensee Key</param>
     /// <param name="body">The JSON body.</param>
@@ -254,7 +254,7 @@ public sealed partial class AddressZenClient : IAddressZenClient
     }
 
     /// <summary>Retrieve.</summary>
-    /// <remarks>Returns a configuration by name. This request needs no <c>user_token</c>, so a browser integration can read its own configuration at runtime.</remarks>
+    /// <remarks>Returns a configuration by name. This request needs no Management Key, so a browser integration can read its own configuration at runtime.</remarks>
     /// <param name="key">API Key</param>
     /// <param name="config">Configuration Name</param>
     /// <param name="cancellationToken">Cancels the request.</param>
@@ -310,7 +310,7 @@ public sealed partial class AddressZenClient : IAddressZenClient
     }
 
     /// <summary>Phone Number Validation.</summary>
-    /// <remarks>Validates a phone number and returns its country, its national and international formats, and the network it was originally assigned to.</remarks>
+    /// <remarks>Validates a phone number and returns its country, its national and international formats and the network it was originally assigned to.</remarks>
     /// <param name="query">Query parameters.</param>
     /// <param name="cancellationToken">Cancels the request.</param>
     /// <seealso href="https://docs.addresszen.com/docs/sdks/dotnet/endpoints/phone-number-validation">Endpoint reference</seealso>

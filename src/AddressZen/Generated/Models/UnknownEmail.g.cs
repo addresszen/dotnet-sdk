@@ -11,7 +11,7 @@ namespace AddressZen;
 /// <summary>Unknown Email Object</summary>
 public sealed class UnknownEmail : IEmailResponseResult
 {
-    /// <summary>Known values: <c>unknown</c>. Others may appear.</summary>
+    /// <summary><c>unknown</c>: the address could not be checked. Every other field is null and <c>suggestions</c> is empty Known values: <c>unknown</c>. Others may appear.</summary>
     [JsonPropertyName("result")]
     public string Result { get; set; } = null!;
 

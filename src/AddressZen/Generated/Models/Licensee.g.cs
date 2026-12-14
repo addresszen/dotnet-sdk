@@ -23,7 +23,7 @@ public sealed class Licensee
     [JsonPropertyName("createdAt")]
     public string CreatedAt { get; set; } = null!;
 
-    /// <summary>Licensee individual or organisation name</summary>
+    /// <summary>Licensee individual or company name</summary>
     [JsonPropertyName("name")]
     public string Name { get; set; } = null!;
 

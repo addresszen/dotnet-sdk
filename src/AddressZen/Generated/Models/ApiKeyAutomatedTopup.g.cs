@@ -10,7 +10,7 @@ namespace AddressZen;
 
 /// <summary>API Key Automated Topup</summary>
 /// <remarks>
-/// Automated topup status
+/// Automated top-up status
 /// </remarks>
 public sealed class ApiKeyAutomatedTopup
 {

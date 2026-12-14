@@ -57,7 +57,7 @@ public sealed class ApiKeyDetails
     [JsonConverter(typeof(Json.LenientObjectConverter<ApiKeyDatasets>))]
     public ApiKeyDatasets Datasets { get; set; } = null!;
 
-    /// <summary>Automated topup status</summary>
+    /// <summary>Automated top-up status</summary>
     [JsonPropertyName("automated_topups")]
     [JsonConverter(typeof(Json.LenientObjectConverter<ApiKeyAutomatedTopup>))]
     public ApiKeyAutomatedTopup AutomatedTopups { get; set; } = null!;

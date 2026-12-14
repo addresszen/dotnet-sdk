@@ -26,7 +26,7 @@ public sealed class PlaceSuggestion
     [JsonPropertyName("descriptive_name")]
     public string DescriptiveName { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1)</summary>
+    /// <summary>3-letter country code (ISO 3166-1)</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 

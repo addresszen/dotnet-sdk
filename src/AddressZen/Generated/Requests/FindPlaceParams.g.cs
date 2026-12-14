@@ -16,7 +16,7 @@ public sealed class FindPlaceParams
     /// <summary>Filter by Country</summary>
     public string? CountryIso { get; set; }
 
-    /// <summary>Bias by country ISO code Boost addresses in the given country, as a 3 letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. <c>GBR,IRL</c>.</summary>
+    /// <summary>Bias by country ISO code Boost addresses in the given country, as a 3-letter ISO 3166-1 code. Bias by multiple countries with a comma-separated list, e.g. <c>GBR,IRL</c>.</summary>
     public string? BiasCountryIso { get; set; }
 
     /// <summary>Bias by Geolocation</summary>

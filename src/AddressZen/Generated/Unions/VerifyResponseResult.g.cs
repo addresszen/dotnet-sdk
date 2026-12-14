@@ -31,10 +31,10 @@ public interface IVerifyResponseResult
     /// <summary>The number of addresses we matched to the input. We return the closest match by default.</summary>
     long Count { get; }
 
-    /// <summary>A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and <c>confidence</c> are usually equal. Base decisions on <c>confidence</c>.</summary>
+    /// <summary>A score between 0 and 1.</summary>
     double Fit { get; }
 
-    /// <summary>A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.</summary>
+    /// <summary>A score between 0 and 1.</summary>
     double Confidence { get; }
 
     /// <summary>Additional information about the match.</summary>
@@ -52,7 +52,7 @@ public interface IVerifyResponseResult
     /// <summary>State name</summary>
     string State { get; }
 
-    /// <summary>ZIP code</summary>
+    /// <summary>ZIP+4 code (ZIP-ZIP4) when the address matches to a ZIP+4, such as <c>88310-5631</c>, otherwise the 5-digit ZIP code. Outside the United States, the postal code</summary>
     string ZipCode { get; }
 
     /// <summary>2-letter ISO country code</summary>

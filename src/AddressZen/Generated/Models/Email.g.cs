@@ -11,7 +11,7 @@ namespace AddressZen;
 /// <summary>Email Object</summary>
 public sealed class Email : IEmailResponseResult
 {
-    /// <summary>Known values: <c>deliverable</c>, <c>not_deliverable</c>. Others may appear.</summary>
+    /// <summary><c>not_deliverable</c> when the address was found not to accept email, otherwise <c>deliverable</c>. Agrees with <c>deliverable</c> Known values: <c>deliverable</c>, <c>not_deliverable</c>. Others may appear.</summary>
     [JsonPropertyName("result")]
     public string Result { get; set; } = null!;
 
@@ -27,7 +27,7 @@ public sealed class Email : IEmailResponseResult
     [JsonPropertyName("free")]
     public bool Free { get; set; }
 
-    /// <summary>Returns <c>true</c> if email address represents an organisational role like <c>admin</c>, <c>support</c>, <c>postmaster</c> etc</summary>
+    /// <summary>Returns <c>true</c> if the address belongs to a role rather than a person, such as <c>admin</c>, <c>support</c> or <c>postmaster</c></summary>
     [JsonPropertyName("role")]
     public bool Role { get; set; }
 

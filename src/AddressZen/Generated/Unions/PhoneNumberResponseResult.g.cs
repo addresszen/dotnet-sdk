@@ -16,6 +16,7 @@ namespace AddressZen;
 [JsonConverter(typeof(PhoneNumberResponseResultConverter))]
 public interface IPhoneNumberResponseResult
 {
+    /// <summary><c>true</c>: the number is a valid phone number, described by the other fields</summary>
     bool Valid { get; }
 }
 

@@ -11,15 +11,15 @@ namespace AddressZen;
 /// <summary>AvailableContext</summary>
 public sealed class AvailableContext
 {
-    /// <summary>3 letter ISO code</summary>
+    /// <summary>3-letter ISO code</summary>
     [JsonPropertyName("iso_3")]
     public string Iso3 { get; set; } = null!;
 
-    /// <summary>2 letter ISO code</summary>
+    /// <summary>2-letter ISO code</summary>
     [JsonPropertyName("iso_2")]
     public string Iso2 { get; set; } = null!;
 
-    /// <summary>Country descriptor to show in Address Finder</summary>
+    /// <summary>Country descriptor to show in an address autocomplete widget</summary>
     [JsonPropertyName("description")]
     public string Description { get; set; } = null!;
 

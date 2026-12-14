@@ -166,6 +166,10 @@ public sealed class ApiKeyDatasets
     [JsonPropertyName("uspscleanse")]
     public bool Uspscleanse { get; set; }
 
+    /// <summary>Canada: address validation against Canada Post data</summary>
+    [JsonPropertyName("serp")]
+    public bool Serp { get; set; }
+
     /// <summary>Fields the API sent that this class does not declare, kept as sent.</summary>
     [JsonExtensionData]
     public IDictionary<string, JsonElement>? AdditionalProperties { get; set; }

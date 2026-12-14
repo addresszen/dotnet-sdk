@@ -11,7 +11,7 @@ namespace AddressZen;
 /// <summary>Phone Number Object</summary>
 public sealed class PhoneNumber : IPhoneNumberResponseResult
 {
-    /// <summary>Known values: <c>true</c>. Others may appear.</summary>
+    /// <summary><c>true</c>: the number is a valid phone number, described by the other fields Known values: <c>true</c>. Others may appear.</summary>
     [JsonPropertyName("valid")]
     public bool Valid { get; set; }
 
@@ -23,11 +23,11 @@ public sealed class PhoneNumber : IPhoneNumberResponseResult
     [JsonPropertyName("international_format")]
     public string InternationalFormat { get; set; } = null!;
 
-    /// <summary>Country code in 3 letter ISO format</summary>
+    /// <summary>Country code in 3-letter ISO format</summary>
     [JsonPropertyName("iso_country")]
     public string IsoCountry { get; set; } = null!;
 
-    /// <summary>Country code in 2 letter ISO format</summary>
+    /// <summary>Country code in 2-letter ISO format</summary>
     [JsonPropertyName("iso_country_2")]
     public string IsoCountry2 { get; set; } = null!;
 

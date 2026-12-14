@@ -14,7 +14,7 @@ namespace AddressZen;
 ///
 /// Every attribute is always present. The API returns fields with no value as an empty string <c>""</c>.
 ///
-/// The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
+/// The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma-separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
 /// </remarks>
 public sealed class GnafAddress : INativeRecord
 {
@@ -30,11 +30,11 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1) Known values: <c>AUS</c>, <c>CCK</c>, <c>CXR</c>, <c>NFK</c>. Others may appear.</summary>
+    /// <summary>3-letter country code (ISO 3166-1) Known values: <c>AUS</c>, <c>CCK</c>, <c>CXR</c>, <c>NFK</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
-    /// <summary>2 letter country code (ISO 3166-1) Known values: <c>AU</c>, <c>CC</c>, <c>CX</c>, <c>NF</c>. Others may appear.</summary>
+    /// <summary>2-letter country code (ISO 3166-1) Known values: <c>AU</c>, <c>CC</c>, <c>CX</c>, <c>NF</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso_2")]
     public string CountryIso2 { get; set; } = null!;
 
@@ -46,7 +46,7 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("line_2")]
     public string Line2 { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>en</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>en</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 
@@ -62,7 +62,7 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("longitude")]
     public Scalar Longitude { get; set; }
 
-    /// <summary>The Persistent Identifier is unique to the real world feature this record represents.</summary>
+    /// <summary>The Persistent Identifier is unique to the real-world feature this record represents.</summary>
     [JsonPropertyName("address_detail_pid")]
     public string AddressDetailPid { get; set; } = null!;
 
@@ -162,7 +162,7 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("private_street")]
     public string PrivateStreet { get; set; } = null!;
 
-    /// <summary>Generic parcel id field derived from the Geoscape Australia's Cadastre parcel where available.</summary>
+    /// <summary>Generic parcel id field derived from Geoscape Australia's Cadastre parcel where available.</summary>
     [JsonPropertyName("legal_parcel_id")]
     public string LegalParcelId { get; set; } = null!;
 
@@ -177,7 +177,7 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("primary_secondary")]
     public string PrimarySecondary { get; set; } = null!;
 
-    /// <summary>Comma separated alias types for this address (e.g. "Synonym"), one per alias record.</summary>
+    /// <summary>Comma-separated alias types for this address (e.g. "Synonym"), one per alias record.</summary>
     [JsonPropertyName("alias_type_code")]
     public string AliasTypeCode { get; set; } = null!;
 
@@ -211,42 +211,42 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("address_site_name")]
     public string AddressSiteName { get; set; } = null!;
 
-    /// <summary>Comma separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.</summary>
+    /// <summary>Comma-separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.</summary>
     [JsonPropertyName("geocode_site_name")]
     public string GeocodeSiteName { get; set; } = null!;
 
-    /// <summary>Comma separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.</summary>
+    /// <summary>Comma-separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.</summary>
     [JsonPropertyName("site_geocode_type_code")]
     public string SiteGeocodeTypeCode { get; set; } = null!;
 
-    /// <summary>Comma separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).</summary>
+    /// <summary>Comma-separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).</summary>
     [JsonPropertyName("reliability_code")]
     public string ReliabilityCode { get; set; } = null!;
 
-    /// <summary>Comma separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.</summary>
+    /// <summary>Comma-separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.</summary>
     [JsonPropertyName("site_boundary_extent")]
     public string SiteBoundaryExtent { get; set; } = null!;
 
-    /// <summary>Comma separated planimetric accuracy of each site geocode.</summary>
+    /// <summary>Comma-separated planimetric accuracy of each site geocode.</summary>
     [JsonPropertyName("site_planimetric_accuracy")]
     public string SitePlanimetricAccuracy { get; set; } = null!;
 
-    /// <summary>Comma separated elevation of each site geocode. This field is not currently populated.</summary>
+    /// <summary>Comma-separated elevation of each site geocode. This field is not currently populated.</summary>
     [JsonPropertyName("elevation")]
     public string Elevation { get; set; } = null!;
 
-    /// <summary>Comma separated longitude of each site geocode (GDA2020).</summary>
+    /// <summary>Comma-separated longitude of each site geocode (GDA2020).</summary>
     [JsonPropertyName("site_longitude")]
     public string SiteLongitude { get; set; } = null!;
 
-    /// <summary>Comma separated latitude of each site geocode (GDA2020).</summary>
+    /// <summary>Comma-separated latitude of each site geocode (GDA2020).</summary>
     [JsonPropertyName("site_latitude")]
     public string SiteLatitude { get; set; } = null!;
 
     [JsonPropertyName("geocode_type_priority_order")]
     public Scalar GeocodeTypePriorityOrder { get; set; }
 
-    /// <summary>Comma separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.</summary>
+    /// <summary>Comma-separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.</summary>
     [JsonPropertyName("site_geocode_priority_order")]
     public string SiteGeocodePriorityOrder { get; set; } = null!;
 
@@ -265,15 +265,15 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("locality_gnaf_reliability_code")]
     public Scalar LocalityGnafReliabilityCode { get; set; }
 
-    /// <summary>Comma separated alias names for the locality or suburb.</summary>
+    /// <summary>Comma-separated alias names for the locality or suburb.</summary>
     [JsonPropertyName("locality_alias_name")]
     public string LocalityAliasName { get; set; } = null!;
 
-    /// <summary>Comma separated postcodes, one per locality alias.</summary>
+    /// <summary>Comma-separated postcodes, one per locality alias.</summary>
     [JsonPropertyName("locality_alias_postcode")]
     public string LocalityAliasPostcode { get; set; } = null!;
 
-    /// <summary>Comma separated alias type codes, one per locality alias.</summary>
+    /// <summary>Comma-separated alias type codes, one per locality alias.</summary>
     [JsonPropertyName("locality_alias_type_code")]
     public string LocalityAliasTypeCode { get; set; } = null!;
 
@@ -294,7 +294,7 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("mb_2021_code")]
     public string Mb2021Code { get; set; } = null!;
 
-    /// <summary>Comma separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-</summary>
+    /// <summary>Comma-separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-</summary>
     [JsonPropertyName("ps_join_type_code")]
     public string PsJoinTypeCode { get; set; } = null!;
 
@@ -328,19 +328,19 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("street_locality_gnaf_reliability_code")]
     public Scalar StreetLocalityGnafReliabilityCode { get; set; }
 
-    /// <summary>Comma separated street alias names. e.g. "Poplar".</summary>
+    /// <summary>Comma-separated street alias names. e.g. "Poplar".</summary>
     [JsonPropertyName("street_locality_alias_street_name")]
     public string StreetLocalityAliasStreetName { get; set; } = null!;
 
-    /// <summary>Comma separated street type codes, one per street alias. e.g. "Place".</summary>
+    /// <summary>Comma-separated street type codes, one per street alias. e.g. "Place".</summary>
     [JsonPropertyName("street_locality_alias_street_type_code")]
     public string StreetLocalityAliasStreetTypeCode { get; set; } = null!;
 
-    /// <summary>Comma separated street suffix codes, one per street alias. e.g. "West".</summary>
+    /// <summary>Comma-separated street suffix codes, one per street alias. e.g. "West".</summary>
     [JsonPropertyName("street_locality_alias_street_suffix_code")]
     public string StreetLocalityAliasStreetSuffixCode { get; set; } = null!;
 
-    /// <summary>Comma separated alias type codes, one per street alias.</summary>
+    /// <summary>Comma-separated alias type codes, one per street alias.</summary>
     [JsonPropertyName("street_locality_alias_type_code")]
     public string StreetLocalityAliasTypeCode { get; set; } = null!;
 
@@ -360,7 +360,7 @@ public sealed class GnafAddress : INativeRecord
     [JsonPropertyName("street_type_name")]
     public string StreetTypeName { get; set; } = null!;
 
-    /// <summary>Comma separated abbreviations of the street type, one per street alias. e.g. "St".</summary>
+    /// <summary>Comma-separated abbreviations of the street type, one per street alias. e.g. "St".</summary>
     [JsonPropertyName("street_locality_alias_street_type_name")]
     public string StreetLocalityAliasStreetTypeName { get; set; } = null!;
 

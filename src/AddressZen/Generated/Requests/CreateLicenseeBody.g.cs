@@ -10,7 +10,7 @@ namespace AddressZen;
 /// <summary>The JSON body of <c>CreateLicensee</c>.</summary>
 public sealed class CreateLicenseeBody
 {
-    /// <summary>Licensee individual or organisation name</summary>
+    /// <summary>Licensee individual or company name</summary>
     [JsonPropertyName("name")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Name { get; set; }

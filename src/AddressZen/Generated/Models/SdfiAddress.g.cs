@@ -30,11 +30,11 @@ public sealed class SdfiAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1) Known values: <c>DNK</c>. Others may appear.</summary>
+    /// <summary>3-letter country code (ISO 3166-1) Known values: <c>DNK</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
-    /// <summary>2 letter country code (ISO 3166-1) Known values: <c>DK</c>. Others may appear.</summary>
+    /// <summary>2-letter country code (ISO 3166-1) Known values: <c>DK</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso_2")]
     public string CountryIso2 { get; set; } = null!;
 
@@ -50,7 +50,7 @@ public sealed class SdfiAddress : INativeRecord
     [JsonPropertyName("line_2")]
     public string Line2 { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>da</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>da</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public Scalar Language { get; set; }
 
@@ -102,7 +102,7 @@ public sealed class SdfiAddress : INativeRecord
     [JsonPropertyName("nedlagt")]
     public string Nedlagt { get; set; } = null!;
 
-    /// <summary>Four digit street identifier.</summary>
+    /// <summary>Four-digit street identifier.</summary>
     [JsonPropertyName("vejkode")]
     public string Vejkode { get; set; } = null!;
 
@@ -206,7 +206,7 @@ public sealed class SdfiAddress : INativeRecord
     [JsonPropertyName("ddkn_km10")]
     public string DdknKm10 { get; set; } = null!;
 
-    /// <summary>Four digit identifier of the municipality in which the address is located.</summary>
+    /// <summary>Four-digit identifier of the municipality in which the address is located.</summary>
     [JsonPropertyName("kommunekode")]
     public string Kommunekode { get; set; } = null!;
 
@@ -222,7 +222,7 @@ public sealed class SdfiAddress : INativeRecord
     [JsonPropertyName("landsdelsnavn")]
     public string Landsdelsnavn { get; set; } = null!;
 
-    /// <summary>Four digit identifier of the region in which the address is located.</summary>
+    /// <summary>Four-digit identifier of the region in which the address is located.</summary>
     [JsonPropertyName("regionskode")]
     public string Regionskode { get; set; } = null!;
 
@@ -286,7 +286,7 @@ public sealed class SdfiAddress : INativeRecord
     [JsonPropertyName("politikredsnavn")]
     public string Politikredsnavn { get; set; } = null!;
 
-    /// <summary>Four digit identifier of the judicial district in which the address is located.</summary>
+    /// <summary>Four-digit identifier of the judicial district in which the address is located.</summary>
     [JsonPropertyName("retskredskode")]
     public string Retskredskode { get; set; } = null!;
 

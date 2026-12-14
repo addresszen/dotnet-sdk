@@ -41,7 +41,7 @@ public sealed class GeonamesPlace : IPlaceNative
     [JsonConverter(typeof(Json.LenientListConverter<string>))]
     public IReadOnlyList<string> Alternatenames { get; set; } = [];
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>en</c>, <c>ar</c>, <c>as</c>, <c>az</c>, <c>be</c>, <c>bg</c>, <c>bn</c>, <c>bs</c>, <c>ca</c>, <c>cs</c>, <c>cy</c>, <c>da</c>, <c>de</c>, <c>el</c>, <c>es</c>, <c>et</c>, <c>eu</c>, <c>fi</c>, <c>fo</c>, <c>fr</c>, <c>ga</c>, <c>gl</c>, <c>gn</c>, <c>he</c>, <c>hi</c>, <c>hr</c>, <c>hu</c>, <c>hy</c>, <c>id</c>, <c>is</c>, <c>it</c>, <c>ja</c>, <c>ka</c>, <c>kk</c>, <c>km</c>, <c>kn</c>, <c>ko</c>, <c>lt</c>, <c>lv</c>, <c>mk</c>, <c>mn</c>, <c>ms</c>, <c>mt</c>, <c>my</c>, <c>nl</c>, <c>no</c>, <c>pl</c>, <c>pt</c>, <c>rm</c>, <c>ro</c>, <c>ru</c>, <c>sk</c>, <c>sl</c>, <c>sq</c>, <c>sr</c>, <c>sv</c>, <c>ta</c>, <c>th</c>, <c>tr</c>, <c>uk</c>, <c>uz</c>, <c>vi</c>, <c>wa</c>, <c>zh</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>en</c>, <c>ar</c>, <c>as</c>, <c>az</c>, <c>be</c>, <c>bg</c>, <c>bn</c>, <c>bs</c>, <c>ca</c>, <c>cs</c>, <c>cy</c>, <c>da</c>, <c>de</c>, <c>el</c>, <c>es</c>, <c>et</c>, <c>eu</c>, <c>fi</c>, <c>fo</c>, <c>fr</c>, <c>ga</c>, <c>gl</c>, <c>gn</c>, <c>he</c>, <c>hi</c>, <c>hr</c>, <c>hu</c>, <c>hy</c>, <c>id</c>, <c>is</c>, <c>it</c>, <c>ja</c>, <c>ka</c>, <c>kk</c>, <c>km</c>, <c>kn</c>, <c>ko</c>, <c>lt</c>, <c>lv</c>, <c>mk</c>, <c>mn</c>, <c>ms</c>, <c>mt</c>, <c>my</c>, <c>nl</c>, <c>no</c>, <c>pl</c>, <c>pt</c>, <c>rm</c>, <c>ro</c>, <c>ru</c>, <c>sk</c>, <c>sl</c>, <c>sq</c>, <c>sr</c>, <c>sv</c>, <c>ta</c>, <c>th</c>, <c>tr</c>, <c>uk</c>, <c>uz</c>, <c>vi</c>, <c>wa</c>, <c>zh</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 
@@ -53,7 +53,7 @@ public sealed class GeonamesPlace : IPlaceNative
     [JsonPropertyName("longitude")]
     public Scalar Longitude { get; set; }
 
-    /// <summary>GeoNames single letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed Known values: <c>A</c>, <c>P</c>. Others may appear.</summary>
+    /// <summary>GeoNames single-letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed Known values: <c>A</c>, <c>P</c>. Others may appear.</summary>
     [JsonPropertyName("feature_class")]
     public string FeatureClass { get; set; } = null!;
 
@@ -61,11 +61,11 @@ public sealed class GeonamesPlace : IPlaceNative
     [JsonPropertyName("feature_code")]
     public string FeatureCode { get; set; } = null!;
 
-    /// <summary>2 letter ISO country code. Empty string if not available</summary>
+    /// <summary>2-letter ISO country code. Empty string if not available</summary>
     [JsonPropertyName("country_code")]
     public string CountryCode { get; set; } = null!;
 
-    /// <summary>3 letter ISO country code derived from <c>country_code</c>. Empty string if the country cannot be resolved</summary>
+    /// <summary>3-letter ISO country code derived from <c>country_code</c>. Empty string if the country cannot be resolved</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
@@ -106,7 +106,7 @@ public sealed class GeonamesPlace : IPlaceNative
     [JsonPropertyName("admin4_code")]
     public string Admin4Code { get; set; } = null!;
 
-    /// <summary>Population at place. Represented as a string as it can be larger than a 32 bit integer</summary>
+    /// <summary>Population at place. Represented as a string as it can be larger than a 32-bit integer</summary>
     [JsonPropertyName("population")]
     public string Population { get; set; } = null!;
 

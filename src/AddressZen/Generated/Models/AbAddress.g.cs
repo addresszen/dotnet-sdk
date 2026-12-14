@@ -10,7 +10,7 @@ namespace AddressZen;
 
 /// <summary>AddressBase Core Address</summary>
 /// <remarks>
-/// An address from Ordnance Survey's AddressBase Core, a flat cut of the approved addresses in Great Britain. Each record is one UPRN drawn from the local authority gazetteers: the National Land and Property Gazetteer for England and Wales, the One Scotland Address Gazetteer for Scotland. It carries the Royal Mail delivery point where one has been matched, property level coordinates, a classification (<c>classification_code</c>), the key identifiers (<c>uprn</c>, <c>parent_uprn</c>, <c>udprn</c>, <c>usrn</c>, <c>toid</c>), the contributing authority (<c>gss_code</c>), coordinate quality (<c>rpc</c>) and the change the latest supply applied (<c>change_code</c>). Ordnance Survey publishes around 35 million records and refreshes them weekly.
+/// An address from Ordnance Survey's AddressBase Core, a flat cut of the approved addresses in Great Britain. Each record is one UPRN drawn from the local authority gazetteers: the National Land and Property Gazetteer for England and Wales, the One Scotland Address Gazetteer for Scotland. It carries the Royal Mail delivery point where one has been matched, property-level coordinates, a classification (<c>classification_code</c>), the key identifiers (<c>uprn</c>, <c>parent_uprn</c>, <c>udprn</c>, <c>usrn</c>, <c>toid</c>), the contributing authority (<c>gss_code</c>), coordinate quality (<c>rpc</c>) and the change the latest supply applied (<c>change_code</c>). Ordnance Survey publishes around 35 million records and refreshes them weekly.
 ///
 /// How it differs from the neighbouring datasets:
 ///
@@ -24,7 +24,7 @@ public sealed class AbAddress : INativeRecord
     [JsonPropertyName("id")]
     public string Id { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1)</summary>
+    /// <summary>3-letter country code (ISO 3166-1)</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
@@ -32,7 +32,7 @@ public sealed class AbAddress : INativeRecord
     [JsonPropertyName("dataset")]
     public string Dataset { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>en</c>, <c>ar</c>, <c>as</c>, <c>az</c>, <c>be</c>, <c>bg</c>, <c>bn</c>, <c>bs</c>, <c>ca</c>, <c>cs</c>, <c>cy</c>, <c>da</c>, <c>de</c>, <c>el</c>, <c>es</c>, <c>et</c>, <c>eu</c>, <c>fi</c>, <c>fo</c>, <c>fr</c>, <c>ga</c>, <c>gl</c>, <c>gn</c>, <c>he</c>, <c>hi</c>, <c>hr</c>, <c>hu</c>, <c>hy</c>, <c>id</c>, <c>is</c>, <c>it</c>, <c>ja</c>, <c>ka</c>, <c>kk</c>, <c>km</c>, <c>kn</c>, <c>ko</c>, <c>lt</c>, <c>lv</c>, <c>mk</c>, <c>mn</c>, <c>ms</c>, <c>mt</c>, <c>my</c>, <c>nl</c>, <c>no</c>, <c>pl</c>, <c>pt</c>, <c>rm</c>, <c>ro</c>, <c>ru</c>, <c>sk</c>, <c>sl</c>, <c>sq</c>, <c>sr</c>, <c>sv</c>, <c>ta</c>, <c>th</c>, <c>tr</c>, <c>uk</c>, <c>uz</c>, <c>vi</c>, <c>wa</c>, <c>zh</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>en</c>, <c>ar</c>, <c>as</c>, <c>az</c>, <c>be</c>, <c>bg</c>, <c>bn</c>, <c>bs</c>, <c>ca</c>, <c>cs</c>, <c>cy</c>, <c>da</c>, <c>de</c>, <c>el</c>, <c>es</c>, <c>et</c>, <c>eu</c>, <c>fi</c>, <c>fo</c>, <c>fr</c>, <c>ga</c>, <c>gl</c>, <c>gn</c>, <c>he</c>, <c>hi</c>, <c>hr</c>, <c>hu</c>, <c>hy</c>, <c>id</c>, <c>is</c>, <c>it</c>, <c>ja</c>, <c>ka</c>, <c>kk</c>, <c>km</c>, <c>kn</c>, <c>ko</c>, <c>lt</c>, <c>lv</c>, <c>mk</c>, <c>mn</c>, <c>ms</c>, <c>mt</c>, <c>my</c>, <c>nl</c>, <c>no</c>, <c>pl</c>, <c>pt</c>, <c>rm</c>, <c>ro</c>, <c>ru</c>, <c>sk</c>, <c>sl</c>, <c>sq</c>, <c>sr</c>, <c>sv</c>, <c>ta</c>, <c>th</c>, <c>tr</c>, <c>uk</c>, <c>uz</c>, <c>vi</c>, <c>wa</c>, <c>zh</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 
@@ -100,7 +100,7 @@ public sealed class AbAddress : INativeRecord
     [JsonPropertyName("street_name")]
     public string StreetName { get; set; } = null!;
 
-    /// <summary>A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify geographic area where there may be more than one within an administrative area.</summary>
+    /// <summary>A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify a geographic area where there may be more than one within an administrative area.</summary>
     [JsonPropertyName("locality")]
     public string Locality { get; set; } = null!;
 
@@ -164,7 +164,7 @@ public sealed class AbAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county present.</summary>
+    /// <summary>Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county is present.</summary>
     [JsonPropertyName("county")]
     public string County { get; set; } = null!;
 

@@ -7,7 +7,7 @@
     <IsAotCompatible Condition="'$(TargetFramework)' == 'net8.0'">true</IsAotCompatible>
 
     <PackageId>AddressZen</PackageId>
-    <Version>0.1.0</Version> <!-- x-release-please-version -->
+    <Version>0.1.1</Version> <!-- x-release-please-version -->
     <Authors>AddressZen</Authors>
     <Company>AddressZen</Company>
     <Description>.NET client for the AddressZen API: US address verification, address autocomplete, email and phone validation and key management</Description>

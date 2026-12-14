@@ -13,7 +13,7 @@ namespace AddressZen;
 /// <remarks>
 /// The raw dataset record backing an address, exactly as the dataset supplies it. One schema per dataset; <c>dataset</c> on the record says which.
 ///
-/// Pattern-match on the class: <c>PafAddress</c>, <c>MrAddress</c>, <c>NybAddress</c>, <c>PafaAddress</c>, <c>PafwAddress</c>, <c>AbAddress</c>, <c>AbpAddress</c>, <c>UspsAddress</c>, <c>EcadAddress</c>, <c>EcafAddress</c>, <c>HereAddress</c>, <c>GnafAddress</c>, <c>KadasterAddress</c>, <c>KartverketAddress</c>, <c>SdfiAddress</c>, <c>CannarAddress</c>, <c>FodbosaAddress</c>, <c>MoisAddress</c>, <c>UpujpAddress</c>, <c>BevAddress</c>, <c>BanAddress</c>, <c>SwtAddress</c>, or UnknownNativeRecord for a variant this SDK version does not know.
+/// Pattern-match on the class: <c>PafAddress</c>, <c>MrAddress</c>, <c>NybAddress</c>, <c>PafaAddress</c>, <c>PafwAddress</c>, <c>AbAddress</c>, <c>AbpAddress</c>, <c>UspsAddress</c>, <c>EcadAddress</c>, <c>EcafAddress</c>, <c>HereAddress</c>, <c>GnafAddress</c>, <c>KadasterAddress</c>, <c>KartverketAddress</c>, <c>SdfiAddress</c>, <c>CannarAddress</c>, <c>FodbosaAddress</c>, <c>MoisAddress</c>, <c>UpujpAddress</c>, <c>BevAddress</c>, <c>BanAddress</c>, <c>SwtAddress</c>, <c>SerpAddress</c>, or UnknownNativeRecord for a variant this SDK version does not know.
 /// </remarks>
 [JsonConverter(typeof(NativeRecordConverter))]
 public interface INativeRecord
@@ -167,6 +167,12 @@ internal sealed class NativeRecordConverter : JsonConverter<INativeRecord>
             return Union.Read(value, JsonContext.Default.SwtAddress);
         }
 
+        if (Union.Matches(value, "dataset", "serp")
+            && Union.Has(value, "dataset", "country", "country_iso", "country_iso_2", "address_line", "last_line", "municipality", "province_code", "postal_code", "civic_number", "unit_number", "street_name", "street_type", "street_direction", "codes"))
+        {
+            return Union.Read(value, JsonContext.Default.SerpAddress);
+        }
+
         return new UnknownNativeRecord(value.Clone());
     }
 
@@ -239,6 +245,9 @@ internal sealed class NativeRecordConverter : JsonConverter<INativeRecord>
                 break;
             case SwtAddress variant:
                 JsonSerializer.Serialize(writer, variant, JsonContext.Default.SwtAddress);
+                break;
+            case SerpAddress variant:
+                JsonSerializer.Serialize(writer, variant, JsonContext.Default.SerpAddress);
                 break;
             case UnknownNativeRecord variant:
                 variant.Value.WriteTo(writer);

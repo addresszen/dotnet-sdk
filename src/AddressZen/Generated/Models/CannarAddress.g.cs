@@ -36,15 +36,15 @@ public sealed class CannarAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1) Known values: <c>CAN</c>. Others may appear.</summary>
+    /// <summary>3-letter country code (ISO 3166-1) Known values: <c>CAN</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
-    /// <summary>2 letter country code (ISO 3166-1) Known values: <c>CA</c>. Others may appear.</summary>
+    /// <summary>2-letter country code (ISO 3166-1) Known values: <c>CA</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso_2")]
     public string CountryIso2 { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>en</c>, <c>fr</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>en</c>, <c>fr</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 

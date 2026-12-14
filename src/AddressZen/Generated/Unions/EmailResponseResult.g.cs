@@ -16,6 +16,7 @@ namespace AddressZen;
 [JsonConverter(typeof(EmailResponseResultConverter))]
 public interface IEmailResponseResult
 {
+    /// <summary><c>not_deliverable</c> when the address was found not to accept email, otherwise <c>deliverable</c>. Agrees with <c>deliverable</c></summary>
     string Result { get; }
 
     /// <summary>Returns an array of suggested email addresses if the email address is not deliverable. The suggested emails are not validated.</summary>

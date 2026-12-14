@@ -28,11 +28,11 @@ public sealed class KartverketAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1) Known values: <c>NOR</c>, <c>SJM</c>. Others may appear.</summary>
+    /// <summary>3-letter country code (ISO 3166-1) Known values: <c>NOR</c>, <c>SJM</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
-    /// <summary>2 letter country code (ISO 3166-1) Known values: <c>NO</c>, <c>SJ</c>. Others may appear.</summary>
+    /// <summary>2-letter country code (ISO 3166-1) Known values: <c>NO</c>, <c>SJ</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso_2")]
     public string CountryIso2 { get; set; } = null!;
 
@@ -44,7 +44,7 @@ public sealed class KartverketAddress : INativeRecord
     [JsonPropertyName("line_2")]
     public string Line2 { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>no</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>no</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 
@@ -167,7 +167,7 @@ public sealed class KartverketAddress : INativeRecord
     [JsonPropertyName("grunnkretsnavn")]
     public string Grunnkretsnavn { get; set; } = null!;
 
-    /// <summary>Unique 8 digit identifier of a parish.</summary>
+    /// <summary>Unique 8-digit identifier of a parish.</summary>
     [JsonPropertyName("soknenummer")]
     public string Soknenummer { get; set; } = null!;
 
@@ -179,7 +179,7 @@ public sealed class KartverketAddress : INativeRecord
     [JsonPropertyName("organisasjonsnummer")]
     public string Organisasjonsnummer { get; set; } = null!;
 
-    /// <summary>4 digit code for tettsted (urban settlement).</summary>
+    /// <summary>4-digit code for tettsted (urban settlement).</summary>
     [JsonPropertyName("tettstednummer")]
     public string Tettstednummer { get; set; } = null!;
 

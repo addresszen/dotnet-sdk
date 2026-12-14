@@ -27,7 +27,7 @@ public sealed class HereAddress : INativeRecord
     [JsonPropertyName("id")]
     public string Id { get; set; } = null!;
 
-    /// <summary>Three character country code based on ISO Standard 3166.</summary>
+    /// <summary>Three-character country code based on ISO Standard 3166.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
@@ -79,7 +79,7 @@ public sealed class HereAddress : INativeRecord
     [JsonPropertyName("longitude")]
     public Scalar Longitude { get; set; }
 
-    /// <summary>The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type, and Direction on Sign.</summary>
+    /// <summary>The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type and Direction on Sign.</summary>
     [JsonPropertyName("street_name")]
     public string StreetName { get; set; } = null!;
 
@@ -99,7 +99,7 @@ public sealed class HereAddress : INativeRecord
     [JsonPropertyName("order8_name")]
     public string Order8Name { get; set; } = null!;
 
-    /// <summary>Identifies the lowest administrative level for a country. This level does not cover the entire country, (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display.</summary>
+    /// <summary>Identifies the lowest administrative level for a country. This level does not cover the entire country (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display.</summary>
     [JsonPropertyName("builtup_name")]
     public string BuiltupName { get; set; } = null!;
 

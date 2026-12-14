@@ -36,11 +36,11 @@ public sealed class UsaVerifyMatch : IVerifyResponseResult
     [JsonPropertyName("count")]
     public long Count { get; set; }
 
-    /// <summary>A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and <c>confidence</c> are usually equal. Base decisions on <c>confidence</c>.</summary>
+    /// <summary>A score between 0 and 1.</summary>
     [JsonPropertyName("fit")]
     public double Fit { get; set; }
 
-    /// <summary>A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.</summary>
+    /// <summary>A score between 0 and 1.</summary>
     [JsonPropertyName("confidence")]
     public double Confidence { get; set; }
 
@@ -64,7 +64,7 @@ public sealed class UsaVerifyMatch : IVerifyResponseResult
     [JsonPropertyName("state")]
     public string State { get; set; } = null!;
 
-    /// <summary>ZIP code</summary>
+    /// <summary>ZIP+4 code (ZIP-ZIP4) when the address matches to a ZIP+4, such as <c>88310-5631</c>, otherwise the 5-digit ZIP code. Outside the United States, the postal code</summary>
     [JsonPropertyName("zip_code")]
     public string ZipCode { get; set; } = null!;
 

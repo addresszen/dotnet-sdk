@@ -88,6 +88,7 @@ namespace AddressZen;
 [JsonSerializable(typeof(PlaceSuggestion))]
 [JsonSerializable(typeof(ResolvePlaceResponse))]
 [JsonSerializable(typeof(SdfiAddress))]
+[JsonSerializable(typeof(SerpAddress))]
 [JsonSerializable(typeof(SwtAddress))]
 [JsonSerializable(typeof(UnknownEmail))]
 [JsonSerializable(typeof(UpdateConfigBody))]

@@ -40,15 +40,15 @@ public sealed class UpujpAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1) Known values: <c>JPN</c>. Others may appear.</summary>
+    /// <summary>3-letter country code (ISO 3166-1) Known values: <c>JPN</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
-    /// <summary>2 letter country code (ISO 3166-1) Known values: <c>JP</c>. Others may appear.</summary>
+    /// <summary>2-letter country code (ISO 3166-1) Known values: <c>JP</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso_2")]
     public string CountryIso2 { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>ja</c>, <c>en</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>ja</c>, <c>en</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 
@@ -292,7 +292,7 @@ public sealed class UpujpAddress : INativeRecord
     [JsonPropertyName("str_to_alph")]
     public string StrToAlph { get; set; } = null!;
 
-    /// <summary>Indicates whether the address range for this street contains even numbers, odd numbers, or both.</summary>
+    /// <summary>Indicates whether the address range for this street contains even numbers, odd numbers or both.</summary>
     [JsonPropertyName("str_evenodd")]
     public Scalar StrEvenodd { get; set; }
 

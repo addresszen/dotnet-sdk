@@ -10,11 +10,6 @@ namespace AddressZen;
 /// <summary>The JSON body of <c>UpdateLicensee</c>.</summary>
 public sealed class UpdateLicenseeBody
 {
-    /// <summary>Licensee individual or organisation name</summary>
-    [JsonPropertyName("name")]
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public string? Name { get; set; }
-
     /// <summary>Licensee's first, second and third line address as well as post town concatenated by commas</summary>
     [JsonPropertyName("address")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

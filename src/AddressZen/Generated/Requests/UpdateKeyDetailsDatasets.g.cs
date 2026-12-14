@@ -174,4 +174,9 @@ public sealed class UpdateKeyDetailsDatasets
     [JsonPropertyName("uspscleanse")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public bool? Uspscleanse { get; set; }
+
+    /// <summary>Canada: address validation against Canada Post data</summary>
+    [JsonPropertyName("serp")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Serp { get; set; }
 }

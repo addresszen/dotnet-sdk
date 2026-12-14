@@ -24,11 +24,11 @@ public sealed class EcafAddress : INativeRecord
     [JsonPropertyName("dataset")]
     public string Dataset { get; set; } = null!;
 
-    /// <summary>3 letter country code (ISO 3166-1) Known values: <c>IRL</c>. Others may appear.</summary>
+    /// <summary>3-letter country code (ISO 3166-1) Known values: <c>IRL</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso")]
     public string CountryIso { get; set; } = null!;
 
-    /// <summary>2 letter country code (ISO 3166-1) Known values: <c>IE</c>. Others may appear.</summary>
+    /// <summary>2-letter country code (ISO 3166-1) Known values: <c>IE</c>. Others may appear.</summary>
     [JsonPropertyName("country_iso_2")]
     public string CountryIso2 { get; set; } = null!;
 
@@ -36,7 +36,7 @@ public sealed class EcafAddress : INativeRecord
     [JsonPropertyName("country")]
     public string Country { get; set; } = null!;
 
-    /// <summary>Language represented by 2 letter ISO Code (639-1) Known values: <c>en</c>, <c>ga</c>. Others may appear.</summary>
+    /// <summary>Language represented by 2-letter ISO Code (639-1) Known values: <c>en</c>, <c>ga</c>. Others may appear.</summary>
     [JsonPropertyName("language")]
     public string Language { get; set; } = null!;
 
@@ -124,7 +124,7 @@ public sealed class EcafAddress : INativeRecord
     [JsonPropertyName("post_county")]
     public string PostCounty { get; set; } = null!;
 
-    /// <summary>The seven character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. <c>A65 F4E2</c>.</summary>
+    /// <summary>The seven-character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. <c>A65 F4E2</c>.</summary>
     [JsonPropertyName("eircode")]
     public string Eircode { get; set; } = null!;
 
@@ -140,7 +140,7 @@ public sealed class EcafAddress : INativeRecord
     [JsonPropertyName("latitude")]
     public Scalar Latitude { get; set; }
 
-    /// <summary>The unique identifier in the ECAF is the <c>ecaf_id</c>. This unique identifier allows each address in the ECAF to be uniquely identified. It can also be used as index once the data has been imported into a relational database. This is a numeric field that can store values from 0 to 2,147,483,647. It is represented as a number up to 10 digits long. All other fields in ECAF are alphanumeric.</summary>
+    /// <summary>The unique identifier in the ECAF is the <c>ecaf_id</c>. This unique identifier allows each address in the ECAF to be uniquely identified. It can also be used as an index once the data has been imported into a relational database. This is a numeric field that can store values from 0 to 2,147,483,647. It is represented as a number up to 10 digits long. All other fields in ECAF are alphanumeric.</summary>
     [JsonPropertyName("ecaf_id")]
     public string? EcafId { get; set; }
 
